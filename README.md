@@ -27,6 +27,3 @@ python slam.py              # or: python slam.py --seed 2
 ## Limitations
 - Simple simulation, not ROS2 or a real robot.
 - No loop closure: with seed 3 the scan matcher loses track and the error becomes large.
-
-## Credits
-Code written with AI assistance.
