@@ -15,15 +15,22 @@ pip install -r requirements.txt
 python slam.py              # or: python slam.py --seed 2
 ```
 
-## Results
-| Seed | Map explored | Error with SLAM (cells) | Error odometry only (cells) |
-|---|---|---|---|
-| 1 | 97.7% | 0.99 | 10.21 |
-| 2 | 82.5% | 0.86 | 16.18 |
-| 3 | 99.1% | 16.90 | 22.61 |
+## Results (20 random seeds)
+| Measure | Value |
+|---|---|
+| Mean position error with SLAM | 3.40 cells |
+| Mean position error with odometry only | 11.79 cells |
+| Median SLAM error | 2.08 cells |
+| Runs where SLAM beat odometry | 20 / 20 |
+| Runs with SLAM error under 2 cells | 9 / 20 |
+
+Per-seed values: [evaluation.csv](evaluation.csv). Reproduce with `python evaluate.py`.
 
 ![Result for seed 1](slam_result.png)
 
 ## Limitations
 - Simple simulation, not ROS2 or a real robot.
-- No loop closure: with seed 3 the scan matcher loses track and the error becomes large.
+- No loop closure: in some runs the scan matcher drifts and the error becomes large.
+
+## Credits
+Code written with AI assistance.
